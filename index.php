@@ -14,7 +14,7 @@
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <h2 class="mt-1 mb-3 text-center">Sign Up</h2>
-                <form>
+                <form action="./include/signup.inc.php" method="post">
                     <div class="mb-3">
                         <div class="form-floating mb-3">
                             <input type="text" class="form-control text-bg-dark border-0" id="username" name="username" placeholder="Username">
@@ -25,7 +25,7 @@
                             <label for="email" class="text-light">Email address</label>
                         </div>
                         <div class="form-floating mb-3">
-                            <input type="password" class="form-control text-bg-dark border-0"" id="password" name="password" placeholder="Password">
+                            <input type="password" class="form-control text-bg-dark border-0"" id="password" name="pwd" placeholder="Password">
                             <label for="password" class="text-light">Password</label>
                         </div>
                         <div class="form-floating mb-3">
@@ -50,7 +50,7 @@
                             <label for="username" class="text-light">Username or email</label>
                         </div>
                         <div class="form-floating mb-3">
-                            <input type="password" class="form-control text-bg-dark border-0"" id="password" name="password" placeholder="Password">
+                            <input type="password" class="form-control text-bg-dark border-0"" id="password" name="pwd" placeholder="Password">
                             <label for="password" class="text-light">Password</label>
                         </div>
                     </div>

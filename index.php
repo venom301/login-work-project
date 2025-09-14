@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <link rel="stylesheet" href="./styles/signup.css">
+    <script src="./js/bootstrap.js"></script>
+    <title>log in system</title>
+</head>
+<body>
+    
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h2 class="mt-1 mb-3 text-center">Sign Up</h2>
+                <form>
+                    <div class="mb-3">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control text-bg-dark border-0" id="username" name="username" placeholder="Username">
+                            <label for="username" class="text-light">Username</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control text-bg-dark border-0"" id="email" name="email" placeholder="Email address">
+                            <label for="email" class="text-light">Email address</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control text-bg-dark border-0"" id="password" name="password" placeholder="Password">
+                            <label for="password" class="text-light">Password</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control text-bg-dark border-0"" id="confirm_password" name="confirm_password" placeholder="Confirm Password">
+                            <label for="confirm_password" class="text-light">Confirm Password</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+     <div class="container mt-5" style="display: none;">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h2 class="mt-1 mb-3 text-center">login</h2>
+                <form>
+                    <div class="mb-3">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control text-bg-dark border-0" id="username" name="username" placeholder="Username">
+                            <label for="username" class="text-light">Username or email</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control text-bg-dark border-0"" id="password" name="password" placeholder="Password">
+                            <label for="password" class="text-light">Password</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,10 +1,11 @@
 <?php
-    require_once '../include/config.php';
-    require_once '../include/signup_view.php';
+require_once './include/config.php';
+require_once './include/signup_view.php';
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,43 +14,49 @@
     <script src="./js/bootstrap.js"></script>
     <title>log in system</title>
 </head>
-<body>
-    
-    <div class="container mt-5">
-        <div class="row justify-content-center">
 
-        <?php 
-            checkSignedUpErrors();       
-        ?>    
-        
+<body>
+
+    <div class="container mt-5 signup">
+        <div class="row justify-content-center">
             <div class="col-md-6">
                 <h2 class="mt-1 mb-3 text-center">Sign Up</h2>
                 <form action="./include/signup.inc.php" method="post">
+
+                    <?php
+                    checkSignedUpErrors();
+                    ?>
+
                     <div class="mb-3">
                         <div class="form-floating mb-3">
                             <input type="text" class="form-control text-bg-dark border-0" id="username" name="username" placeholder="Username">
                             <label for="username" class="text-light">Username</label>
                         </div>
                         <div class="form-floating mb-3">
-                            <input type="email" class="form-control text-bg-dark border-0"" id="email" name="email" placeholder="Email address">
+                            <input type="email" class="form-control text-bg-dark border-0" id="email" name="email" placeholder="Email address">
                             <label for="email" class="text-light">Email address</label>
                         </div>
                         <div class="form-floating mb-3">
-                            <input type="password" class="form-control text-bg-dark border-0"" id="password" name="pwd" placeholder="Password">
+                            <input type="password" class="form-control text-bg-dark border-0"" id=" password" name="pwd" placeholder="Password">
                             <label for="password" class="text-light">Password</label>
                         </div>
                         <div class="form-floating mb-3">
-                            <input type="password" class="form-control text-bg-dark border-0"" id="confirm_password" name="con_pwd" placeholder="Confirm Password">
+                            <input type="password" class="form-control text-bg-dark border-0"" id=" confirm_password" name="con_pwd" placeholder="Confirm Password">
                             <label for="confirm_password" class="text-light">Confirm Password</label>
                         </div>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+
+                    <div>
+                        <h3 class="fs-6">Already have an account</h3>
+                        <button class="btn btn-sm btn-primary" id="logged">login</button>
+                    </div>
                 </form>
             </div>
         </div>
     </div>
 
-     <div class="container mt-5" style="display: none;">
+    <div class="container mt-5 login" style="display: none;">
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <h2 class="mt-1 mb-3 text-center">login</h2>
@@ -60,7 +67,7 @@
                             <label for="username" class="text-light">Username or email</label>
                         </div>
                         <div class="form-floating mb-3">
-                            <input type="password" class="form-control text-bg-dark border-0"" id="password" name="pwd" placeholder="Password">
+                            <input type="password" class="form-control text-bg-dark border-0"" id=" password" name="pwd" placeholder="Password">
                             <label for="password" class="text-light">Password</label>
                         </div>
                     </div>

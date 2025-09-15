@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     try {
 
         require_once 'db.inc.php';
-        require_once 'signup_module.php';
+        require_once 'signup_model.php';
         require_once 'signup_contrl.php';
 
         //ERROR HANDLERS

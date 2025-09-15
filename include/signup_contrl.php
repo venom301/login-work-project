@@ -12,8 +12,8 @@ function isInputEmpty($username, $email, $pwd){
 }
 
 //check if email is valid
-function isEmailValid($emai){
-    if(!filter_var($emai, FILTER_VALIDATE_EMAIL)){
+function isEmailValid($email){
+    if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
         return true;
     }else{
         return false;
@@ -41,5 +41,5 @@ function isEmailRegistered(object $pdo, $email){
 
 /*create the user after data has been stored in database */
 function createUser(object $pdo, $username, $email, $pwd){
-   setUser($pdo, $username, $pwd, $email);
+   setUser($pdo, $username, $email, $pwd);
 }

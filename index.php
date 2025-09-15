@@ -10,14 +10,28 @@ require_once './include/signup_view.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/bootstrap.css">
-    <link rel="stylesheet" href="./styles/signup.css">
+    <link rel="stylesheet" href="./styles/main.css">
     <script src="./js/bootstrap.js"></script>
     <title>log in system</title>
 </head>
-
 <body>
 
-    <div class="container mt-5 signup">
+    <header>
+        <nav class="navbar navbar-expand navbar-dark bg-dark">
+            <div class="container">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active px-3" href="#" id="show-signup">Sign Up</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="#" id="show-login">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mt-2 signup">
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <h2 class="mt-1 mb-3 text-center">Sign Up</h2>
@@ -46,17 +60,12 @@ require_once './include/signup_view.php';
                         </div>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Sign Up</button>
-
-                    <div>
-                        <h3 class="fs-6">Already have an account</h3>
-                        <button class="btn btn-sm btn-primary" id="logged">login</button>
-                    </div>
                 </form>
             </div>
         </div>
     </div>
 
-    <div class="container mt-5 login" style="display: none;">
+    <div class="container mt-3 login" style="display: none;">
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <h2 class="mt-1 mb-3 text-center">login</h2>
@@ -77,5 +86,6 @@ require_once './include/signup_view.php';
         </div>
     </div>
 
+<script src="./scripts/index.js"></script>
 </body>
 </html>

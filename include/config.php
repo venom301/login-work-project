@@ -13,16 +13,43 @@ session_set_cookie_params([
 
 session_start();
 
-if(!isset($_SESSION["last_activity"])){
-   regenerateSession();
-}else{
-    $inactivityLimit = 600; //10 minutes
-    if(time() - $_SESSION["last_activity"] > $inactivityLimit){
-        regenerateSession();
+//check is someone is currently loggedin 
+/*if session id on login exist create a session for login 
+else generate new id */
+if (isset($_SESSION["user_id"])) {//execute during login
+    if (!isset($_SESSION["last_regeneration"])) {
+        regenerateSessionIdLogin();
+    } else {
+        $interval = 60 * 30;
+        if (time() - $_SESSION["last_regeneration"] >= $interval) {
+           regenerateSessionIdLogin();
+        }
+    }
+} else {//execute during signup
+    if (!isset($_SESSION["last_regeneration"])) {
+        regenerateSessionId();
+    } else {
+        $interval = 60 * 30;
+        if ((time() - $_SESSION["last_regeneration"]) >= $interval) {
+            regenerateSessionId();
+        }
     }
 }
 
-function regenerateSession(){
- session_regenerate_id(true);
- $_SESSION["last_activity"] = time();
+function regenerateSessionIdLogin()
+{
+    session_regenerate_id(true);
+
+    $userid = $_SESSION["user_id"];
+    $newsessionid = session_create_id();
+    $sessionid = $newsessionid . "_" . $userid;
+    session_id($sessionid);
+
+    $_SESSION["last_regeneration"] = time();
+}
+
+function regenerateSessionId()
+{
+    session_regenerate_id(true);
+    $_SESSION["last_regeneration"] = time();
 }

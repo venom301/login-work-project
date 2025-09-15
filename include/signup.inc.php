@@ -1,58 +1,64 @@
 <?php
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    require_once 'db.inc.php';
 
-    $username = trim($_POST['username']);
-    $email = trim($_POST['email']);
-    $password = $_POST['pwd'];
-    $confirm_password = $_POST['confirm_password'];
-
-    // Basic validation
-    if (empty($username) || empty($email) || empty($password) || empty($confirm_password)) {
-        die("All fields are required.");
-    }
-
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        die("Invalid email format.");
-    }
-
-    if ($password !== $confirm_password) {
-        die("Passwords do not match.");
-    }
-
-    // Check if username or email already exists
-    $stmt = $pdo->prepare("SELECT id FROM users WHERE username = :username OR email = :email");
-    $stmt->execute([
-        ":username" => $username,
-        ":email" => $email
-    ]);
-
-    if ($stmt->fetch()) {
-        die("Username or email already taken.");
-    }
-
-    // Hash the password
-    $time = [
-        'cost' => 12,
-    ];
-
-    $hashed_password = password_hash($password, PASSWORD_BCRYPT, $time);
-
-    // Insert new user into the database
-    $stmt = $pdo->prepare("INSERT INTO users (username, email, pwd) VALUES (:username, :email, :pwd)");
+    $username = trim($_POST["username"]);
+    $email = trim($_POST["email"]);
+    $pwd = $_POST["pwd"];
+    $con_pwd = $_POST["con_pwd"];
 
     try {
-        $stmt->execute([
-            ":username" => $username,
-            ":email" => $email,
-            ":pwd" => $hashed_password
-        ]);
+
+        require_once 'db.inc.php';
+        require_once 'signup_module.php';
+        require_once 'signup_contrl.php';
+
+        //ERROR HANDLERS
+        $errors = [];
+
+        if (empty($username) || empty($email) || empty($pwd)) {
+            $errors["empty_input"] = "fill in all fields";
+        }
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors["invalid_email"] = "invalid email used";
+        }
+        if (isUsernameTaken($pdo, $username)) {
+            $errors["username_taken"] = "user already exists";
+        }
+        if (isEmailRegistered($pdo, $email)) {
+            $errors["email_used"] = "email already exist";
+        }
+        if($pwd !== $con_pwd){
+            $errors["password_mismatch"] = "passwords must match";
+        }
+
+        require_once 'config.php';
+
+        if ($errors) {
+            $_SESSION["errors_signup"] = $errors;
+
+            $signupdata = [
+                "username" => $username,
+                "email" => $email
+            ];
+            $_SESSION["signup_data"] = $signupdata;
+
+            header("Location: ../index.php");
+            die();
+        }
+
+        createUser($pdo, $username, $email, $pwd);
+
         header("Location: ../index.php?signup=success");
-        exit();
+
+        $pdo = null;
+        $stmt = null;
+
+        die();
     } catch (PDOException $e) {
-        die("Error: " . $e->getMessage());
+        die("Query failed" .  $e->getMessage());
     }
 } else {
-    die("Invalid request method.");
+    header("Location: ../index.php");
+    die();
 }

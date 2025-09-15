@@ -1,3 +1,8 @@
+<?php
+    require_once '../include/config.php';
+    require_once '../include/signup_view.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +17,11 @@
     
     <div class="container mt-5">
         <div class="row justify-content-center">
+
+        <?php 
+            checkSignedUpErrors();       
+        ?>    
+        
             <div class="col-md-6">
                 <h2 class="mt-1 mb-3 text-center">Sign Up</h2>
                 <form action="./include/signup.inc.php" method="post">
@@ -29,7 +39,7 @@
                             <label for="password" class="text-light">Password</label>
                         </div>
                         <div class="form-floating mb-3">
-                            <input type="password" class="form-control text-bg-dark border-0"" id="confirm_password" name="confirm_password" placeholder="Confirm Password">
+                            <input type="password" class="form-control text-bg-dark border-0"" id="confirm_password" name="con_pwd" placeholder="Confirm Password">
                             <label for="confirm_password" class="text-light">Confirm Password</label>
                         </div>
                     </div>

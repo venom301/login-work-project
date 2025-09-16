@@ -1,6 +1,7 @@
 <?php
 require_once './include/config.php';
 require_once './include/signup_view.php';
+require_once './include/login_view.php';
 ?>
 
 <!DOCTYPE html>
@@ -14,6 +15,7 @@ require_once './include/signup_view.php';
     <script src="./js/bootstrap.js"></script>
     <title>log in system</title>
 </head>
+
 <body>
 
     <header>
@@ -69,10 +71,15 @@ require_once './include/signup_view.php';
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <h2 class="mt-1 mb-3 text-center">login</h2>
-                <form>
+                <form action="./include/login.inc.php" method="post">
+
+                    <?php
+                    checkLoginErrors()
+                    ?>
+
                     <div class="mb-3">
                         <div class="form-floating mb-3">
-                            <input type="text" class="form-control text-bg-dark border-0" id="username" name="username" placeholder="Username">
+                            <input type="text" class="form-control text-bg-dark border-0" id="username" name="user_email" placeholder="Username">
                             <label for="username" class="text-light">Username or email</label>
                         </div>
                         <div class="form-floating mb-3">
@@ -86,6 +93,7 @@ require_once './include/signup_view.php';
         </div>
     </div>
 
-<script src="./scripts/index.js"></script>
+    <script src="./scripts/index.js"></script>
 </body>
+
 </html>

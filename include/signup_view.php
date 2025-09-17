@@ -24,6 +24,6 @@ function checkSignedUpErrors()
             class="btn-close btn m-0"
             data-bs-dismiss="alert"
             aria-label="Close"></button>
-        Signup successful</div>';
+        Signup successfull</div>';
     }
 }

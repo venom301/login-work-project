@@ -2,16 +2,6 @@
 
 declare(strict_types=1);
 
-/*show a message or tell a user when he is logged in or logged-out
- using the session id created*/
-// function outputUsername(){
-//   if (isset($_SESSION["user_id"])){
-//     echo "you are logged in as" . " " .$_SESSION["user_username"];
-//   }else{
-//     echo "You are not logged in";
-//   }
-// }
-
 //display error from sessions on page of any was found
 function checkLoginErrors()
 {
@@ -35,6 +25,6 @@ function checkLoginErrors()
             class="btn-close btn m-0"
             data-bs-dismiss="alert"
             aria-label="Close"></button>
-        Signup successful</div>';
+        Login successfull</div>';
     }
 }
